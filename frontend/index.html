@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Curator - Complaint Routing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-head">
+        <div>
+          <p class="brand">Campus Curator</p>
+          <h1>Smart Campus Complaint & Auto-Routing</h1>
+          <p id="roleSubtitle" class="subtitle">Submit complaints and track routing progress across departments.</p>
+        </div>
+        <div class="auth-controls">
+          <p id="authStatus" class="auth-status">Mode: Guest Dashboard</p>
+          <button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Enable dark mode" title="Enable dark mode">
+            <span class="icon-sun" aria-hidden="true">☀</span>
+            <span class="icon-moon" aria-hidden="true">☾</span>
+          </button>
+          <button id="loginBtn" class="secondary-btn" type="button">Login</button>
+          <button id="logoutBtn" class="secondary-btn ghost" type="button" hidden>Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-grid">
+    <section id="submitPanel" class="submit-panel">
+      <div class="panel-title-row">
+        <h2>Submit Complaint</h2>
+      </div>
+      <form id="complaintForm" class="form">
+        <label for="complaintText">Detailed Description</label>
+        <textarea
+          id="complaintText"
+          rows="7"
+          maxlength="2048"
+          placeholder="Describe the issue, location, and urgency..."
+          required
+        ></textarea>
+        <button id="submitBtn" type="submit">Submit Report</button>
+      </form>
+      <p id="submitMessage" class="submit-message"></p>
+    </section>
+
+    <section class="dashboard-panel">
+      <div class="dashboard-header">
+        <div>
+          <h2>Operations Dashboard</h2>
+          <p id="listState" class="list-state">Loading complaints...</p>
+        </div>
+        <button id="refreshBtn" class="secondary-btn" type="button">Refresh</button>
+      </div>
+
+      <section class="kpi-grid">
+        <article class="kpi-card"><p>Total</p><h3 id="kpiTotal">0</h3></article>
+        <article class="kpi-card"><p>Pending</p><h3 id="kpiPending">0</h3></article>
+        <article class="kpi-card"><p>In Progress</p><h3 id="kpiInProgress">0</h3></article>
+        <article class="kpi-card"><p>Resolved</p><h3 id="kpiResolved">0</h3></article>
+        <article class="kpi-card"><p>Rejected</p><h3 id="kpiRejected">0</h3></article>
+      </section>
+
+      <section class="analytics-grid">
+        <article class="chart-card">
+          <h3>By Department</h3>
+          <div id="departmentChart" class="department-chart"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Status Mix</h3>
+          <div class="status-donut-wrap">
+            <div id="statusDonut" class="status-donut"></div>
+            <div id="statusLegend" class="status-legend"></div>
+          </div>
+        </article>
+        <article class="chart-card">
+          <h3>Last 7 Days</h3>
+          <div id="trendChart" class="trend-chart"></div>
+        </article>
+      </section>
+
+      <section class="board">
+        <div class="board-header">
+          <h3>Complaint Board</h3>
+          <p id="boardMessage">Grouped by current status</p>
+        </div>
+        <div class="board-columns">
+          <div class="lane">
+            <div class="lane-head pending">Pending</div>
+            <div id="lanePending" class="lane-body"></div>
+          </div>
+          <div class="lane">
+            <div class="lane-head in-progress">In Progress</div>
+            <div id="laneInProgress" class="lane-body"></div>
+          </div>
+          <div class="lane">
+            <div class="lane-head resolved">Resolved</div>
+            <div id="laneResolved" class="lane-body"></div>
+          </div>
+          <div class="lane">
+            <div class="lane-head rejected">Rejected</div>
+            <div id="laneRejected" class="lane-body"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="loginDialog" class="login-dialog">
+    <form id="loginForm" method="dialog" class="login-card">
+      <h2>Login</h2>
+      <p class="login-hint">
+        Student: <code>student / student123</code><br />
+        Staff: <code>staff / staff123</code>
+      </p>
+      <label for="roleInput">Role</label>
+      <select id="roleInput" required>
+        <option value="student">Student</option>
+        <option value="staff">Staff</option>
+      </select>
+      <label for="usernameInput">Username</label>
+      <input id="usernameInput" type="text" autocomplete="username" required />
+      <label for="passwordInput">Password</label>
+      <input id="passwordInput" type="password" autocomplete="current-password" required />
+      <p id="loginMessage" class="login-message"></p>
+      <div class="login-actions">
+        <button id="cancelLoginBtn" class="secondary-btn ghost" type="button">Cancel</button>
+        <button class="secondary-btn" type="submit">Login</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
