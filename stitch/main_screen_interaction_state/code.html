@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campus Curator - Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d1dce0",
+                        "surface-container-high": "#e2e9ec",
+                        "on-error": "#fff7f7",
+                        "primary-fixed-dim": "#c8d3ff",
+                        "on-secondary-fixed": "#36404d",
+                        "on-primary-container": "#0046c3",
+                        "tertiary-fixed-dim": "#63dca6",
+                        "secondary-fixed": "#d9e3f4",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#cbd5e6",
+                        "error-dim": "#4f0116",
+                        "tertiary-fixed": "#72ebb3",
+                        "surface": "#f8f9fa",
+                        "tertiary-dim": "#005f40",
+                        "on-background": "#2b3437",
+                        "error-container": "#ff8b9a",
+                        "on-secondary-fixed-variant": "#525c6a",
+                        "tertiary": "#006d4a",
+                        "on-error-container": "#782232",
+                        "background": "#f8f9fa",
+                        "tertiary-container": "#72ebb3",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary": "#f7f9ff",
+                        "secondary-container": "#d9e3f4",
+                        "on-tertiary-fixed-variant": "#005f3f",
+                        "on-tertiary-fixed": "#003f29",
+                        "primary-dim": "#0047c5",
+                        "primary-fixed": "#dbe1ff",
+                        "primary": "#1353d8",
+                        "surface-container": "#eaeff1",
+                        "on-surface": "#2b3437",
+                        "on-primary": "#f8f7ff",
+                        "surface-tint": "#1353d8",
+                        "inverse-surface": "#0c0f10",
+                        "surface-container-highest": "#dbe4e7",
+                        "inverse-on-surface": "#9b9d9e",
+                        "primary-container": "#dbe1ff",
+                        "inverse-primary": "#638aff",
+                        "surface-variant": "#dbe4e7",
+                        "on-primary-fixed": "#00369b",
+                        "error": "#9e3f4e",
+                        "secondary": "#56606e",
+                        "outline-variant": "#abb3b7",
+                        "on-primary-fixed-variant": "#0b50d5",
+                        "on-tertiary-container": "#005438",
+                        "on-tertiary": "#e6ffee",
+                        "on-secondary-container": "#485260",
+                        "outline": "#737c7f",
+                        "secondary-dim": "#4a5462",
+                        "on-surface-variant": "#586064",
+                        "surface-container-low": "#f1f4f6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(24px);
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #2b3437;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none font-['Manrope'] antialiased">
+<div class="flex justify-between items-center w-full px-8 h-16 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-blue-700 dark:text-blue-400">Campus Curator</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1 font-semibold hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200" href="#">Complaints</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200" href="#">Directory</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200" href="#">Resources</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-600 hover:text-blue-700 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+<button class="p-2 text-slate-600 hover:text-blue-700 active:scale-95 transition-transform relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<img alt="Administrator profile photo" class="w-8 h-8 rounded-full bg-slate-200 border-2 border-white shadow-sm" data-alt="professional headshot of a campus administrator in a modern office setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnmNpprjT7SglA5Mv-wbqoLf4T04hVXVoZ8PV_SdPOxbWrOj1N2C4Yf3yDAt8PBjkDAPZE4YAficXiC5yVOQX3YnypBbeeW8NME2eOO_GW0PzKiQKOhfPcgUpgU0_rp9O_xJO_FnYQ5piL8DboqSQ0khfQ2OGD12MMKnxPOAEYZ4KKMWWc_HSQ6cSLAkkhhyPq9_NXeQpIef8Vl2qhlh0tmcjQ_XM7rxbHuhtzbmxjGnkX4wNB2FFrNjZzX8cqF21mv6RWIiNuh-rr"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-950 flex flex-col p-4 gap-2 font-['Inter'] text-sm hidden lg:flex pt-20">
+<div class="mb-6 px-2">
+<h2 class="font-['Manrope'] font-bold text-slate-900 dark:text-slate-100 text-lg">Admin Portal</h2>
+<p class="text-xs text-slate-500">Central Routing</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 rounded-lg shadow-sm font-semibold cursor-pointer transition-all">
+<span class="material-symbols-outlined">list_alt</span>
+<span>Active Issues</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">alt_route</span>
+<span>Routing Rules</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">analytics</span>
+<span>Analytics</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</div>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">help</span>
+<span>Help</span>
+</div>
+<div class="flex items-center gap-3 p-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-0 lg:ml-64 pt-20 px-8 pb-12">
+<!-- Header Section -->
+<header class="mb-10 max-w-5xl">
+<h1 class="text-4xl font-extrabold font-headline tracking-tight text-on-background mb-2">Complaint Management</h1>
+<p class="text-on-surface-variant text-lg">Real-time resolution dashboard and automated campus routing.</p>
+</header>
+<!-- Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-primary">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-medium text-on-surface-variant mb-1">UNASSIGNED</p>
+<h3 class="text-3xl font-bold">24</h3>
+</div>
+<span class="material-symbols-outlined text-primary bg-primary-container p-2 rounded-lg">pending_actions</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-tertiary">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-medium text-on-surface-variant mb-1">AVG. RESOLUTION</p>
+<h3 class="text-3xl font-bold">4.2h</h3>
+</div>
+<span class="material-symbols-outlined text-tertiary bg-tertiary-container p-2 rounded-lg">speed</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-secondary">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-sm font-medium text-on-surface-variant mb-1">AUTO-ROUTED TODAY</p>
+<h3 class="text-3xl font-bold">142</h3>
+</div>
+<span class="material-symbols-outlined text-secondary bg-secondary-container p-2 rounded-lg">smart_toy</span>
+</div>
+</div>
+</div>
+<!-- Complaints Section -->
+<div class="bg-surface-container-low rounded-xl p-6 relative">
+<div class="flex justify-between items-center mb-8">
+<h2 class="text-xl font-bold font-headline text-on-surface">Queue Priority</h2>
+<div class="flex gap-3">
+<div class="bg-surface-container-high rounded-lg px-4 py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+<span class="text-sm font-medium">All Units</span>
+</div>
+<div class="bg-surface-container-high rounded-lg px-4 py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">sort</span>
+<span class="text-sm font-medium">Newest First</span>
+</div>
+</div>
+</div>
+<!-- Complaint List -->
+<div class="space-y-6">
+<!-- Card 1: Static -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex items-center gap-6 group hover:shadow-md transition-shadow">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-xs font-bold tracking-wider text-on-surface-variant opacity-60">FACILITIES / PLUMBING</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span class="text-xs text-on-surface-variant">12 mins ago</span>
+</div>
+<h4 class="text-lg font-bold text-on-surface">Water leakage in Science Wing B, 3rd Floor</h4>
+<p class="text-sm text-on-surface-variant mt-1">Reported by Prof. Aristhone. High risk of equipment damage in Lab 402.</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-error-container/20 text-on-error-container uppercase">Urgent</span>
+<button class="text-primary text-sm font-semibold flex items-center gap-1">
+                            Details <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Card 2: INTERACTIVE STATE (The Focus) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-lg ring-2 ring-primary/20 flex flex-col md:flex-row items-start md:items-center gap-6 relative">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-primary-dim">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-xs font-bold tracking-wider text-on-surface-variant opacity-60">IT SERVICES / INFRASTRUCTURE</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span class="text-xs text-on-surface-variant">45 mins ago</span>
+</div>
+<h4 class="text-lg font-bold text-on-surface">Unstable Wi-Fi connectivity in Library Commons</h4>
+<p class="text-sm text-on-surface-variant mt-1">Student complaints rising. Signal dropping every 5 minutes during peak hours.</p>
+</div>
+<!-- Interaction Controls -->
+<div class="flex flex-col items-end gap-3 w-full md:w-auto">
+<div class="relative">
+<!-- Update Status Button (Active State) -->
+<button class="bg-primary text-on-primary px-4 py-2.5 rounded-lg flex items-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-all outline outline-2 outline-offset-2 outline-primary/40">
+<span class="text-sm font-bold">Update Status</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<!-- Dropdown Menu (Open State) -->
+<div class="absolute right-0 top-full mt-2 w-56 bg-surface-container-lowest rounded-xl shadow-2xl z-20 overflow-hidden ring-1 ring-black/5 animate-in fade-in zoom-in duration-200">
+<div class="p-2 border-b border-surface-container-high">
+<p class="text-[10px] font-bold text-on-surface-variant px-3 py-1 uppercase tracking-widest">Select New Status</p>
+</div>
+<div class="p-1.5">
+<button class="w-full text-left px-3 py-2 rounded-lg text-sm flex items-center gap-3 hover:bg-surface-container-low transition-colors">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Pending Review</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg text-sm flex items-center gap-3 bg-primary-container text-on-primary-container font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>In Progress</span>
+<span class="material-symbols-outlined ml-auto text-sm">check</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg text-sm flex items-center gap-3 hover:bg-surface-container-low transition-colors">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Resolved</span>
+</button>
+<button class="w-full text-left px-3 py-2 rounded-lg text-sm flex items-center gap-3 hover:bg-surface-container-low transition-colors">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Under Review</span>
+</button>
+</div>
+</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant/40 tracking-tighter">REF ID: IT-8829-X</span>
+</div>
+</div>
+<!-- Card 3: Static -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex items-center gap-6 group">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">cleaning_services</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<span class="text-xs font-bold tracking-wider text-on-surface-variant opacity-60">OPERATIONS / MAINTENANCE</span>
+<span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+<span class="text-xs text-on-surface-variant">2 hours ago</span>
+</div>
+<h4 class="text-lg font-bold text-on-surface">Damaged seating in Central Courtyard</h4>
+<p class="text-sm text-on-surface-variant mt-1">Wooden bench partially collapsed. Potential safety hazard for evening visitors.</p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-secondary-container text-on-secondary-container uppercase">Medium</span>
+<button class="text-primary text-sm font-semibold flex items-center gap-1">
+                            Details <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Routing Rules Visualization (Secondary Content) -->
+<div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="bg-primary/5 rounded-2xl p-8 border border-primary/10">
+<div class="flex items-center gap-4 mb-6">
+<div class="bg-primary p-3 rounded-xl text-white">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<div>
+<h3 class="text-xl font-bold font-headline">Auto-Routing Logic</h3>
+<p class="text-sm text-on-surface-variant">Intelligent agent directing flows.</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="bg-white p-4 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">security</span>
+<span class="text-sm font-semibold">Security Alerts</span>
+</div>
+<span class="text-xs font-bold text-primary px-2 py-1 bg-primary-container rounded">-&gt; Campus Safety Unit</span>
+</div>
+<div class="bg-white p-4 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">medical_services</span>
+<span class="text-sm font-semibold">Medical Reports</span>
+</div>
+<span class="text-xs font-bold text-primary px-2 py-1 bg-primary-container rounded">-&gt; Health Center</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-2xl p-8 flex flex-col justify-center items-center text-center">
+<img alt="Heatmap of campus issues" class="mb-6 rounded-lg shadow-inner grayscale opacity-50 mix-blend-multiply" data-alt="minimalist abstract campus map illustration with subtle heatmap indicators showing density of reports in light blue and grey tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaG7n3OZqECmmZnZEDjWPPoQt8mm021aMbdIl80s8q5Rm9EWc4vsNWVAlBgPmifDG5A5RQTXUzjyYek2ZRorzjDu00Eov2ottX1jCT4E9SkqcOu75JQor0czBE6oclQ58zwSkOQN_aXURketDp4twAwi9lTl3Wm__fSqenysv5uIvfVEveWktO3Tue2yPLxhERFD4gxRWinNBZaTP2-2cjK9IxNPohm6HG91UjRNISKwRQaNAmGRNESX9nIQpOhraUPOFmyP5hXmd4"/>
+<h3 class="text-xl font-bold font-headline mb-2">Live Heatmap</h3>
+<p class="text-on-surface-variant text-sm mb-6 px-12">Visual density of active complaints across the north and south campus sectors.</p>
+<button class="bg-surface-container-lowest text-on-surface px-6 py-2 rounded-lg font-bold text-sm shadow-sm hover:shadow-md transition-shadow">Expand Mapping</button>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform active:scale-95 group z-40">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+<span class="absolute right-full mr-4 bg-on-background text-white text-xs py-2 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap font-bold">New Ticket</span>
+</button>
+</body></html>

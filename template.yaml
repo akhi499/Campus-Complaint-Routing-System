@@ -1,0 +1,109 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Smart Campus Complaint & Auto-Routing System (Serverless AWS)
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 10
+    MemorySize: 128
+    Tracing: Active
+    Environment:
+      Variables:
+        COMPLAINTS_TABLE: !Ref ComplaintsTable
+
+Resources:
+  ComplaintsApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: SmartCampusComplaintsApi
+      StageName: Prod
+      Cors:
+        AllowMethods: "'GET,POST,PUT,OPTIONS'"
+        AllowHeaders: "'Content-Type,Authorization'"
+        AllowOrigin: "'*'"
+      EndpointConfiguration:
+        Type: REGIONAL
+
+  ComplaintsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: Complaints
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: complaint_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: complaint_id
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+
+  SubmitComplaintFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: submitComplaint
+      CodeUri: lambda/
+      Handler: submitComplaint.lambda_handler
+      Description: Accept complaint, classify with Comprehend, auto-route, and store in DynamoDB.
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ComplaintsTable
+        - Statement:
+            - Sid: AllowComprehendDetect
+              Effect: Allow
+              Action:
+                - comprehend:DetectSentiment
+                - comprehend:DetectKeyPhrases
+              Resource: "*"
+      Events:
+        SubmitComplaintApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ComplaintsApi
+            Path: /complaint
+            Method: POST
+
+  GetComplaintsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: getComplaints
+      CodeUri: lambda/
+      Handler: getComplaints.lambda_handler
+      Description: Fetch all complaints from DynamoDB.
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref ComplaintsTable
+      Events:
+        GetComplaintsApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ComplaintsApi
+            Path: /complaints
+            Method: GET
+
+  UpdateStatusFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: updateStatus
+      CodeUri: lambda/
+      Handler: updateStatus.lambda_handler
+      Description: Update complaint status in DynamoDB.
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ComplaintsTable
+      Events:
+        UpdateStatusApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ComplaintsApi
+            Path: /complaint/status
+            Method: PUT
+
+Outputs:
+  ApiEndpoint:
+    Description: API Gateway endpoint URL for Prod stage
+    Value: !Sub "https://${ComplaintsApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"
+  ComplaintsTableName:
+    Description: DynamoDB complaints table name
+    Value: !Ref ComplaintsTable

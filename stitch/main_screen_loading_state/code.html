@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campus Curator - Central Routing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#d1dce0",
+                    "surface-container-high": "#e2e9ec",
+                    "on-error": "#fff7f7",
+                    "primary-fixed-dim": "#c8d3ff",
+                    "on-secondary-fixed": "#36404d",
+                    "on-primary-container": "#0046c3",
+                    "tertiary-fixed-dim": "#63dca6",
+                    "secondary-fixed": "#d9e3f4",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#cbd5e6",
+                    "error-dim": "#4f0116",
+                    "tertiary-fixed": "#72ebb3",
+                    "surface": "#f8f9fa",
+                    "tertiary-dim": "#005f40",
+                    "on-background": "#2b3437",
+                    "error-container": "#ff8b9a",
+                    "on-secondary-fixed-variant": "#525c6a",
+                    "tertiary": "#006d4a",
+                    "on-error-container": "#782232",
+                    "background": "#f8f9fa",
+                    "tertiary-container": "#72ebb3",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary": "#f7f9ff",
+                    "secondary-container": "#d9e3f4",
+                    "on-tertiary-fixed-variant": "#005f3f",
+                    "on-tertiary-fixed": "#003f29",
+                    "primary-dim": "#0047c5",
+                    "primary-fixed": "#dbe1ff",
+                    "primary": "#1353d8",
+                    "surface-container": "#eaeff1",
+                    "on-surface": "#2b3437",
+                    "on-primary": "#f8f7ff",
+                    "surface-tint": "#1353d8",
+                    "inverse-surface": "#0c0f10",
+                    "surface-container-highest": "#dbe4e7",
+                    "inverse-on-surface": "#9b9d9e",
+                    "primary-container": "#dbe1ff",
+                    "inverse-primary": "#638aff",
+                    "surface-variant": "#dbe4e7",
+                    "on-primary-fixed": "#00369b",
+                    "error": "#9e3f4e",
+                    "secondary": "#56606e",
+                    "outline-variant": "#abb3b7",
+                    "on-primary-fixed-variant": "#0b50d5",
+                    "on-tertiary-container": "#005438",
+                    "on-tertiary": "#e6ffee",
+                    "on-secondary-container": "#485260",
+                    "outline": "#737c7f",
+                    "secondary-dim": "#4a5462",
+                    "on-surface-variant": "#586064",
+                    "surface-container-low": "#f1f4f6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .skeleton-shimmer {
+            background: linear-gradient(90deg, #f1f4f6 25%, #e2e9ec 50%, #f1f4f6 75%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        @keyframes shimmer {
+            from { background-position: 200% 0; }
+            to { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-slate-50/80 backdrop-blur-xl fixed top-0 w-full z-50 shadow-sm font-['Manrope'] antialiased">
+<div class="flex justify-between items-center w-full px-8 h-16 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-blue-700">Campus Curator</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-600 font-medium hover:text-blue-600 transition-colors duration-200 active:scale-95 transition-transform" href="#">Dashboard</a>
+<a class="text-blue-700 border-b-2 border-blue-700 pb-1 font-semibold active:scale-95 transition-transform" href="#">Complaints</a>
+<a class="text-slate-600 font-medium hover:text-blue-600 transition-colors duration-200 active:scale-95 transition-transform" href="#">Directory</a>
+<a class="text-slate-600 font-medium hover:text-blue-600 transition-colors duration-200 active:scale-95 transition-transform" href="#">Resources</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-slate-100/50 border-none rounded-full pl-10 pr-4 h-9 w-64 text-sm focus:ring-2 focus:ring-primary/40" placeholder="Search records..." type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-slate-100 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-100 text-on-surface-variant transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 bg-surface-container-high">
+<img alt="Administrator profile photo" data-alt="professional headshot of a middle-aged university administrator with a friendly expression, soft office lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1RKbPW5exSdds7sG57-E8FUvyJn9LgSbHyu8HfdumVMtwea3HQc4PckDm3-roiJW1wxstjRkUirIUIyZBKdyIiPeohWMDd1DVtnl6aYDgVAkgHD8jZMkqhgXCQDukyBIbFUCMtpnuiWC2iTPQubGFqhtlBeu777tecM2CWwBDJM9PSjAp1XMQ863ElZtrJBVm4pJX2c43n-BmyKuZov8rAYP8Gtvc8Kr6AayLQ6ovoVJO16LS-Mm4CzmKA8grjjlOEjjVGgttRF4M"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Hidden on smaller screens, contextually active) -->
+<aside class="hidden lg:flex flex-col p-4 gap-2 h-screen w-64 fixed left-0 top-0 bg-slate-100 font-['Inter'] text-sm z-40 pt-20">
+<div class="px-4 py-2 mb-4">
+<h2 class="font-['Manrope'] font-bold text-slate-900 text-lg">Admin Portal</h2>
+<p class="text-xs text-on-surface-variant">Central Routing</p>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 bg-white text-blue-700 rounded-lg shadow-sm font-semibold transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span>Active Issues</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="alt_route">alt_route</span>
+<span>Routing Rules</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</div>
+</div>
+<div class="border-t border-slate-200 pt-4 mt-4">
+<div class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-200 transition-all cursor-pointer rounded-lg">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</div>
+</div>
+</aside>
+<main class="lg:pl-64 pt-24 pb-12 px-8 max-w-[1440px] mx-auto min-h-screen">
+<!-- Content Header -->
+<header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface mb-2">Smart Campus Complaint &amp; Auto-Routing</h1>
+<p class="text-on-surface-variant max-w-2xl">Intelligent classification and department dispatch for institutional governance.</p>
+</div>
+<div class="flex gap-3">
+<div class="bg-surface-container-low px-4 py-2 rounded-xl flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></div>
+<span class="text-sm font-medium text-on-surface-variant">System Online</span>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- Submit Complaint Form Column -->
+<section class="xl:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm">
+<h3 class="text-xl font-bold font-headline mb-6 text-on-surface">Submit New Issue</h3>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Issuer Name</label>
+<input class="w-full bg-surface-container-high border-none rounded-xl p-4 text-sm focus:ring-2 focus:ring-primary/20" placeholder="e.g. Dr. Julian Vane" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Category</label>
+<select class="w-full bg-surface-container-high border-none rounded-xl p-4 text-sm focus:ring-2 focus:ring-primary/20">
+<option>Facilities Maintenance</option>
+<option>Administrative Delay</option>
+<option>IT Support Services</option>
+<option>Student Welfare</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Description</label>
+<textarea class="w-full bg-surface-container-high border-none rounded-xl p-4 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Detail the complaint for AI routing..." rows="4"></textarea>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Priority Level</label>
+<div class="flex gap-2">
+<button class="flex-1 py-3 px-4 rounded-lg bg-surface-container-high text-xs font-bold text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-all" type="button">LOW</button>
+<button class="flex-1 py-3 px-4 rounded-lg bg-primary/10 text-primary text-xs font-bold ring-2 ring-primary/40" type="button">MEDIUM</button>
+<button class="flex-1 py-3 px-4 rounded-lg bg-surface-container-high text-xs font-bold text-on-surface-variant hover:bg-error/10 hover:text-error transition-all" type="button">HIGH</button>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-primary-dim transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-size: 20px;">send</span>
+                            Log Complaint
+                        </button>
+</form>
+</div>
+</section>
+<!-- Loading State Column -->
+<section class="xl:col-span-8 space-y-6">
+<!-- Data Loading Header -->
+<div class="flex items-center justify-between px-2">
+<h3 class="text-lg font-bold font-headline text-on-surface">Live Routing Queue</h3>
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center h-5 w-5">
+<div class="animate-spin rounded-full h-4 w-4 border-2 border-primary/20 border-t-primary"></div>
+</div>
+<span class="text-xs font-medium text-primary">Fetching complaints...</span>
+</div>
+</div>
+<!-- Skeleton Cards Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Skeleton Item 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="h-6 w-32 skeleton-shimmer rounded-full"></div>
+<div class="h-6 w-16 skeleton-shimmer rounded-full opacity-60"></div>
+</div>
+<div class="space-y-2 pt-2">
+<div class="h-4 w-full skeleton-shimmer rounded-lg"></div>
+<div class="h-4 w-5/6 skeleton-shimmer rounded-lg"></div>
+</div>
+<div class="mt-auto pt-4 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full skeleton-shimmer"></div>
+<div class="h-3 w-20 skeleton-shimmer rounded"></div>
+</div>
+<div class="h-6 w-24 skeleton-shimmer rounded-lg"></div>
+</div>
+</div>
+<!-- Skeleton Item 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="h-6 w-28 skeleton-shimmer rounded-full"></div>
+<div class="h-6 w-16 skeleton-shimmer rounded-full opacity-60"></div>
+</div>
+<div class="space-y-2 pt-2">
+<div class="h-4 w-full skeleton-shimmer rounded-lg"></div>
+<div class="h-4 w-4/6 skeleton-shimmer rounded-lg"></div>
+</div>
+<div class="mt-auto pt-4 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full skeleton-shimmer"></div>
+<div class="h-3 w-16 skeleton-shimmer rounded"></div>
+</div>
+<div class="h-6 w-24 skeleton-shimmer rounded-lg"></div>
+</div>
+</div>
+<!-- Skeleton Item 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col gap-4 md:col-span-2">
+<div class="flex justify-between items-start">
+<div class="flex gap-2">
+<div class="h-6 w-40 skeleton-shimmer rounded-full"></div>
+<div class="h-6 w-20 skeleton-shimmer rounded-full opacity-40"></div>
+</div>
+<div class="h-6 w-16 skeleton-shimmer rounded-full opacity-60"></div>
+</div>
+<div class="space-y-2 pt-2">
+<div class="h-4 w-full skeleton-shimmer rounded-lg"></div>
+<div class="h-4 w-11/12 skeleton-shimmer rounded-lg"></div>
+<div class="h-4 w-2/3 skeleton-shimmer rounded-lg"></div>
+</div>
+<div class="mt-auto pt-4 flex justify-between items-center border-t border-slate-50">
+<div class="flex gap-6">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full skeleton-shimmer"></div>
+<div class="h-3 w-24 skeleton-shimmer rounded"></div>
+</div>
+<div class="hidden sm:flex items-center gap-2">
+<div class="h-3 w-16 skeleton-shimmer rounded"></div>
+</div>
+</div>
+<div class="h-8 w-32 bg-primary/10 rounded-lg"></div>
+</div>
+</div>
+<!-- Skeleton Item 4 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="h-6 w-36 skeleton-shimmer rounded-full"></div>
+<div class="h-6 w-16 skeleton-shimmer rounded-full opacity-60"></div>
+</div>
+<div class="space-y-2 pt-2">
+<div class="h-4 w-full skeleton-shimmer rounded-lg"></div>
+</div>
+<div class="mt-auto pt-4 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full skeleton-shimmer"></div>
+<div class="h-3 w-24 skeleton-shimmer rounded"></div>
+</div>
+</div>
+<!-- Skeleton Item 5 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="h-6 w-24 skeleton-shimmer rounded-full"></div>
+<div class="h-6 w-16 skeleton-shimmer rounded-full opacity-60"></div>
+</div>
+<div class="space-y-2 pt-2">
+<div class="h-4 w-full skeleton-shimmer rounded-lg"></div>
+</div>
+<div class="mt-auto pt-4 flex items-center gap-2">
+<div class="w-6 h-6 rounded-full skeleton-shimmer"></div>
+<div class="h-3 w-16 skeleton-shimmer rounded"></div>
+</div>
+</div>
+</div>
+<!-- Central Loading Anchor -->
+<div class="py-12 flex flex-col items-center justify-center text-center">
+<div class="relative mb-6">
+<div class="w-16 h-16 rounded-full border-4 border-slate-100 border-t-primary animate-spin"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary/40" style="font-size: 24px;">sync</span>
+</div>
+</div>
+<h4 class="text-xl font-bold font-headline text-on-surface">Curating Data Streams</h4>
+<p class="text-on-surface-variant max-w-xs mt-2">The system is synchronizing with campus nodes to provide the most recent routing statuses.</p>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-slate-50/80 backdrop-blur-xl flex justify-around items-center h-16 z-50 px-4">
+<div class="flex flex-col items-center justify-center text-slate-600">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] mt-1">Overview</span>
+</div>
+<div class="flex flex-col items-center justify-center text-blue-700">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="text-[10px] mt-1 font-semibold">Active</span>
+</div>
+<div class="relative -top-4">
+<button class="bg-primary text-on-primary w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-primary/40">
+<span class="material-symbols-outlined" style="font-size: 32px;">add</span>
+</button>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-600">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] mt-1">Stats</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-600">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[10px] mt-1">Settings</span>
+</div>
+</nav>
+</body></html>

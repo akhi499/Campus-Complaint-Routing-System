@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campus Curator - Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d1dce0",
+                        "surface-container-high": "#e2e9ec",
+                        "on-error": "#fff7f7",
+                        "primary-fixed-dim": "#c8d3ff",
+                        "on-secondary-fixed": "#36404d",
+                        "on-primary-container": "#0046c3",
+                        "tertiary-fixed-dim": "#63dca6",
+                        "secondary-fixed": "#d9e3f4",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#cbd5e6",
+                        "error-dim": "#4f0116",
+                        "tertiary-fixed": "#72ebb3",
+                        "surface": "#f8f9fa",
+                        "tertiary-dim": "#005f40",
+                        "on-background": "#2b3437",
+                        "error-container": "#ff8b9a",
+                        "on-secondary-fixed-variant": "#525c6a",
+                        "tertiary": "#006d4a",
+                        "on-error-container": "#782232",
+                        "background": "#f8f9fa",
+                        "tertiary-container": "#72ebb3",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary": "#f7f9ff",
+                        "secondary-container": "#d9e3f4",
+                        "on-tertiary-fixed-variant": "#005f3f",
+                        "on-tertiary-fixed": "#003f29",
+                        "primary-dim": "#0047c5",
+                        "primary-fixed": "#dbe1ff",
+                        "primary": "#1353d8",
+                        "surface-container": "#eaeff1",
+                        "on-surface": "#2b3437",
+                        "on-primary": "#f8f7ff",
+                        "surface-tint": "#1353d8",
+                        "inverse-surface": "#0c0f10",
+                        "surface-container-highest": "#dbe4e7",
+                        "inverse-on-surface": "#9b9d9e",
+                        "primary-container": "#dbe1ff",
+                        "inverse-primary": "#638aff",
+                        "surface-variant": "#dbe4e7",
+                        "on-primary-fixed": "#00369b",
+                        "error": "#9e3f4e",
+                        "secondary": "#56606e",
+                        "outline-variant": "#abb3b7",
+                        "on-primary-fixed-variant": "#0b50d5",
+                        "on-tertiary-container": "#005438",
+                        "on-tertiary": "#e6ffee",
+                        "on-secondary-container": "#485260",
+                        "outline": "#737c7f",
+                        "secondary-dim": "#4a5462",
+                        "on-surface-variant": "#586064",
+                        "surface-container-low": "#f1f4f6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .tonal-layering {
+            background-color: #f1f4f6;
+        }
+        .no-border {
+            border: none !important;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none font-['Manrope'] antialiased h-16">
+<div class="flex justify-between items-center w-full px-8 h-16 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-blue-700 dark:text-blue-400">Campus Curator</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1 font-semibold transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200" href="#">Complaints</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200" href="#">Directory</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200" href="#">Resources</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-600 hover:text-blue-700 transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+</button>
+<button class="p-2 text-slate-600 hover:text-blue-700 transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Administrator profile photo" data-alt="professional portrait of a university administrator in a clean office setting, soft daylight, sharp focus on facial features" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh8wpRe8rjMDrCG-dPrhryKdOjeXqQQ9OkrArwo43fUWNL5BlmB36UtfZPO7RgeSBmt2b2zF24MPflD1L1wt3z4JE2UaPCvdSVAemFxccP0UP_uTLQEPWDlVCI3eMmZ8mMVAsBwF09qHQ1KMllSm-sIK-hbbctBFlkiJ9HkZuN-oeNMS7YIRXVnS272jf6Qbyp_Og_tde839SVPsFKoCu7CCB1wgglNXFdXBeAUPtgtY4MmFa5m0Z1_5Xdg73upRxLCMgyVnFbhQOD"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-[calc(100vh-64px)] w-64 fixed left-0 bg-slate-100 dark:bg-slate-950 flex flex-col p-4 gap-2 font-['Inter'] text-sm hidden lg:flex">
+<div class="mb-6 px-2">
+<div class="font-['Manrope'] font-bold text-slate-900 dark:text-slate-100 text-lg">Admin Portal</div>
+<div class="text-xs text-on-surface-variant font-medium">Central Routing</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 rounded-lg shadow-sm font-semibold cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span>Active Issues</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="alt_route">alt_route</span>
+<span>Routing Rules</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</div>
+</nav>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-0 lg:ml-64 p-8 bg-surface">
+<header class="mb-10">
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Smart Routing Dashboard</h1>
+<p class="text-on-surface-variant font-medium">Monitoring and directing campus life issues across 12 departments.</p>
+</header>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Submit Complaint (Asymmetric Layout) -->
+<section class="xl:col-span-4 sticky top-24">
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_12px_32px_-4px_rgba(43,52,55,0.08)]">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="add_comment">add_comment</span>
+<h2 class="text-xl font-bold text-on-surface">Submit Complaint</h2>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-[0.75rem] uppercase tracking-wider font-bold text-on-surface-variant mb-2">Detailed Description</label>
+<textarea class="w-full bg-surface-container-high border-none rounded-xl focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all p-4 text-on-surface placeholder-on-surface-variant/50" placeholder="Describe the issue, location, and urgency..." rows="6"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary font-bold py-3.5 rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-dim hover:scale-[1.02] active:scale-95 transition-all flex justify-center items-center gap-2">
+<span>Submit Report</span>
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+<div class="mt-8 pt-8 border-t border-surface-container-high">
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface-variant">Auto-routing precision:</span>
+<span class="font-bold text-tertiary">98.2%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Recent Complaints (Editorial List) -->
+<section class="xl:col-span-8 space-y-6">
+<div class="flex items-center justify-between px-4">
+<h2 class="text-2xl font-bold text-on-surface">Recent Activity</h2>
+<div class="flex gap-4">
+<button class="text-sm font-semibold text-primary px-3 py-1.5 rounded-full bg-primary-container/30 hover:bg-primary-container transition-colors">View All</button>
+<button class="text-sm font-semibold text-on-surface-variant px-3 py-1.5 rounded-full border border-outline-variant/30 hover:bg-surface-container-high transition-colors">Filters</button>
+</div>
+</div>
+<!-- Complaint List -->
+<div class="space-y-4">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 transition-all hover:shadow-md group">
+<div class="flex flex-col md:flex-row md:items-start gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">#101</span>
+<span class="text-xs font-medium text-on-surface-variant">2 hours ago</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-2">Leaking pipe in Room 302</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container">Facilities</span>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-surface-container-high text-on-surface-variant">Maintenance</span>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-on-primary-container/10 text-on-error-container">Urgent</span>
+</div>
+<div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-[#8a4b00]/10 text-[#8a4b00]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#8a4b00] mr-2"></span>
+                                        Pending
+                                    </div>
+</div>
+<div class="md:w-64 p-4 rounded-xl bg-surface-container-low/50">
+<label class="block text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mb-2">Update Status</label>
+<div class="flex gap-2">
+<select class="flex-1 bg-surface-container-lowest border-none text-xs rounded-lg focus:ring-1 focus:ring-primary py-2 px-3">
+<option selected="">Pending</option>
+<option>In Progress</option>
+<option>Resolved</option>
+<option>Rejected</option>
+</select>
+<button class="bg-primary text-white p-2 rounded-lg hover:bg-primary-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 transition-all hover:shadow-md group">
+<div class="flex flex-col md:flex-row md:items-start gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">#102</span>
+<span class="text-xs font-medium text-on-surface-variant">5 hours ago</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-2">Unstable Wi-Fi connection in Library Annex</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container">IT Services</span>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-surface-container-high text-on-surface-variant">Infrastructure</span>
+</div>
+<div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-primary-container text-on-primary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-2"></span>
+                                        In Progress
+                                    </div>
+</div>
+<div class="md:w-64 p-4 rounded-xl bg-surface-container-low/50">
+<label class="block text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mb-2">Update Status</label>
+<div class="flex gap-2">
+<select class="flex-1 bg-surface-container-lowest border-none text-xs rounded-lg focus:ring-1 focus:ring-primary py-2 px-3">
+<option>Pending</option>
+<option selected="">In Progress</option>
+<option>Resolved</option>
+<option>Rejected</option>
+</select>
+<button class="bg-primary text-white p-2 rounded-lg hover:bg-primary-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 transition-all hover:shadow-md group">
+<div class="flex flex-col md:flex-row md:items-start gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">#098</span>
+<span class="text-xs font-medium text-on-surface-variant">Yesterday</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-2">Broken fluorescent light in Lab 4</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container">Facilities</span>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-surface-container-high text-on-surface-variant">Electrical</span>
+</div>
+<div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-tertiary-container text-on-tertiary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary mr-2"></span>
+                                        Resolved
+                                    </div>
+</div>
+<div class="md:w-64 p-4 rounded-xl bg-surface-container-low/50">
+<label class="block text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mb-2">Update Status</label>
+<div class="flex gap-2">
+<select class="flex-1 bg-surface-container-lowest border-none text-xs rounded-lg focus:ring-1 focus:ring-primary py-2 px-3">
+<option>Pending</option>
+<option>In Progress</option>
+<option selected="">Resolved</option>
+<option>Rejected</option>
+</select>
+<button class="bg-primary text-white p-2 rounded-lg hover:bg-primary-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 transition-all hover:shadow-md group opacity-75">
+<div class="flex flex-col md:flex-row md:items-start gap-6">
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded">#095</span>
+<span class="text-xs font-medium text-on-surface-variant">2 days ago</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface mb-2">Duplicate key request for unauthorized zone</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-primary-container text-on-primary-container">Security</span>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-surface-container-high text-on-surface-variant">Admin</span>
+</div>
+<div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error mr-2"></span>
+                                        Rejected
+                                    </div>
+</div>
+<div class="md:w-64 p-4 rounded-xl bg-surface-container-low/50">
+<label class="block text-[10px] uppercase tracking-wider font-bold text-on-surface-variant mb-2">Update Status</label>
+<div class="flex gap-2">
+<select class="flex-1 bg-surface-container-lowest border-none text-xs rounded-lg focus:ring-1 focus:ring-primary py-2 px-3">
+<option>Pending</option>
+<option>In Progress</option>
+<option>Resolved</option>
+<option selected="">Rejected</option>
+</select>
+<button class="bg-primary text-white p-2 rounded-lg hover:bg-primary-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Floating Action Button (FAB) Suppression check: Only on Dashboard/Home. In this view it is allowed. -->
+<button class="fixed bottom-8 right-8 bg-primary text-on-primary p-4 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all z-40 flex items-center gap-2 pr-6">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-bold tracking-tight">AI Assistant</span>
+</button>
+</body></html>

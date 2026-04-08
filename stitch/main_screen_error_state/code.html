@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campus Curator - Error State</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#d1dce0",
+                    "surface-container-high": "#e2e9ec",
+                    "on-error": "#fff7f7",
+                    "primary-fixed-dim": "#c8d3ff",
+                    "on-secondary-fixed": "#36404d",
+                    "on-primary-container": "#0046c3",
+                    "tertiary-fixed-dim": "#63dca6",
+                    "secondary-fixed": "#d9e3f4",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#cbd5e6",
+                    "error-dim": "#4f0116",
+                    "tertiary-fixed": "#72ebb3",
+                    "surface": "#f8f9fa",
+                    "tertiary-dim": "#005f40",
+                    "on-background": "#2b3437",
+                    "error-container": "#ff8b9a",
+                    "on-secondary-fixed-variant": "#525c6a",
+                    "tertiary": "#006d4a",
+                    "on-error-container": "#782232",
+                    "background": "#f8f9fa",
+                    "tertiary-container": "#72ebb3",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary": "#f7f9ff",
+                    "secondary-container": "#d9e3f4",
+                    "on-tertiary-fixed-variant": "#005f3f",
+                    "on-tertiary-fixed": "#003f29",
+                    "primary-dim": "#0047c5",
+                    "primary-fixed": "#dbe1ff",
+                    "primary": "#1353d8",
+                    "surface-container": "#eaeff1",
+                    "on-surface": "#2b3437",
+                    "on-primary": "#f8f7ff",
+                    "surface-tint": "#1353d8",
+                    "inverse-surface": "#0c0f10",
+                    "surface-container-highest": "#dbe4e7",
+                    "inverse-on-surface": "#9b9d9e",
+                    "primary-container": "#dbe1ff",
+                    "inverse-primary": "#638aff",
+                    "surface-variant": "#dbe4e7",
+                    "on-primary-fixed": "#00369b",
+                    "error": "#9e3f4e",
+                    "secondary": "#56606e",
+                    "outline-variant": "#abb3b7",
+                    "on-primary-fixed-variant": "#0b50d5",
+                    "on-tertiary-container": "#005438",
+                    "on-tertiary": "#e6ffee",
+                    "on-secondary-container": "#485260",
+                    "outline": "#737c7f",
+                    "secondary-dim": "#4a5462",
+                    "on-surface-variant": "#586064",
+                    "surface-container-low": "#f1f4f6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-8 h-16 max-w-[1440px] mx-auto font-['Manrope'] antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-blue-700 dark:text-blue-400">Campus Curator</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-blue-700 dark:text-blue-400 border-b-2 border-blue-700 dark:border-blue-400 pb-1 font-semibold hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200" href="#">Complaints</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200" href="#">Directory</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors duration-200" href="#">Resources</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-600 active:scale-95 transition-transform" data-icon="refresh">refresh</button>
+<button class="material-symbols-outlined text-slate-600 active:scale-95 transition-transform" data-icon="notifications">notifications</button>
+<img alt="Administrator profile photo" class="w-8 h-8 rounded-full border border-surface-container-high object-cover" data-alt="Close-up professional portrait of a university administrator in a modern office with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPegZVCf2YJ2WYSqzz0Y9wGwoNOYLnGpb4zdX2UPuJEdZk1TunPEvkcMNB4ZGBPjlyypTVrC8eMzg10216XYQbhrRGcjX46uvjOWAJYzJA0l_r5fwz24NIDYji90f713_DoU3isY8pON1w-kZokEzyHbX_1iZ7a15cKv41WNkM06JWDWYFF92FRup9zuPwFNOdJwEmyHGiGqGSTMQGXqlsCLmrWcAKN0UZgWKcIIZ4iv3h4joNNJ5zD1pHvG4HV9u4xAsZA65k4GL5"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-950 flex flex-col p-4 gap-2 font-['Inter'] text-sm hidden lg:flex pt-20">
+<div class="mb-8 px-2">
+<h2 class="font-['Manrope'] font-bold text-slate-900 dark:text-slate-100 text-lg">Admin Portal</h2>
+<p class="text-on-surface-variant text-xs">Central Routing</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 rounded-lg shadow-sm font-semibold transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span>Active Issues</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined" data-icon="alt_route">alt_route</span>
+<span>Routing Rules</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</div>
+</nav>
+<div class="mt-auto border-t border-slate-200 dark:border-slate-800 pt-4 flex flex-col gap-1">
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all rounded-lg cursor-pointer">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 pt-24 px-8 pb-12 max-w-[1440px] mx-auto">
+<!-- Header Section -->
+<header class="mb-10">
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Smart Campus Complaint &amp; Auto-Routing</h1>
+<p class="text-on-surface-variant text-lg">Intelligent infrastructure management and issue resolution tracking.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Submit Complaint Form -->
+<div class="lg:col-span-5 space-y-6">
+<section class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-none relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="edit_note">edit_note</span>
+</div>
+<h2 class="text-2xl font-bold text-on-surface mb-6">Submit Complaint</h2>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant">Issue Category</label>
+<select class="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all">
+<option>Facilities &amp; Maintenance</option>
+<option>IT &amp; Digital Services</option>
+<option>Campus Safety</option>
+<option>Administrative Services</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant">Location Reference</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all" placeholder="e.g., Science Wing, 3rd Floor" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-bold uppercase tracking-wider text-on-surface-variant">Detailed Description</label>
+<textarea class="w-full bg-surface-container-high border-none rounded-lg p-3 text-on-surface focus:ring-2 focus:ring-primary/40 focus:bg-surface-container-lowest transition-all" placeholder="Describe the issue in detail for auto-routing accuracy..." rows="4"></textarea>
+</div>
+<div class="flex items-center gap-4 pt-2">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-semibold flex items-center gap-2 hover:bg-primary-dim active:scale-95 transition-all shadow-md" type="submit">
+<span class="material-symbols-outlined text-sm" data-icon="send">send</span>
+                                Log Incident
+                            </button>
+<button class="bg-secondary-container text-on-secondary-container px-6 py-3 rounded-lg font-semibold hover:bg-surface-container-high transition-all" type="button">
+                                Cancel
+                            </button>
+</div>
+</form>
+</section>
+<div class="bg-primary-container p-6 rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-on-primary-container font-bold mb-2">Did you know?</h3>
+<p class="text-on-primary-container/80 text-sm">Our AI system routes 94% of campus maintenance requests directly to the responsible technician within 12 seconds.</p>
+</div>
+<div class="absolute -bottom-4 -right-4 opacity-20">
+<span class="material-symbols-outlined text-8xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Error State Content -->
+<div class="lg:col-span-7 flex flex-col">
+<div class="bg-surface-container-low rounded-xl flex-1 flex flex-col items-center justify-center p-12 text-center min-h-[500px] border-none shadow-inner">
+<div class="w-24 h-24 bg-error-container/20 rounded-full flex items-center justify-center mb-8 relative">
+<span class="material-symbols-outlined text-5xl text-on-error-container" data-icon="cloud_off" style="font-variation-settings: 'FILL' 0;">cloud_off</span>
+<div class="absolute -top-1 -right-1">
+<span class="material-symbols-outlined text-2xl text-error" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<h2 class="text-3xl font-extrabold text-on-surface mb-4">Unable to load complaints</h2>
+<p class="text-on-surface-variant max-w-md mx-auto mb-10 text-lg leading-relaxed">
+                        We're experiencing a temporary connection issue while fetching the latest routing data. Please check your internet connection or try again.
+                    </p>
+<div class="flex flex-col sm:flex-row items-center gap-4">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-primary-dim hover:shadow-lg transition-all active:scale-95 group">
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform duration-500" data-icon="refresh">refresh</span>
+                            Retry Connection
+                        </button>
+<button class="text-on-surface-variant font-semibold px-8 py-3 rounded-lg hover:bg-surface-container-high transition-all">
+                            View System Status
+                        </button>
+</div>
+<div class="mt-12 pt-12 border-t border-outline-variant/15 w-full max-w-sm">
+<p class="text-xs uppercase tracking-widest text-on-surface-variant/60 font-bold mb-4">Error Details</p>
+<div class="bg-surface-container-high/50 p-4 rounded-lg text-left font-mono text-[10px] text-on-surface-variant flex items-start gap-3">
+<span class="material-symbols-outlined text-sm" data-icon="terminal">terminal</span>
+<code>ERR_CONNECTION_TIMED_OUT: The server campus-api.edu did not respond in the allotted timeframe. (Code: 504)</code>
+</div>
+</div>
+</div>
+<div class="mt-8 flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+<div class="flex-none w-48 bg-surface-container-lowest p-4 rounded-xl shadow-sm border-none">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant">IT Systems</span>
+</div>
+<p class="text-on-surface font-bold">Operational</p>
+</div>
+<div class="flex-none w-48 bg-surface-container-lowest p-4 rounded-xl shadow-sm border-none">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant">Database</span>
+</div>
+<p class="text-on-surface font-bold">Degraded</p>
+</div>
+<div class="flex-none w-48 bg-surface-container-lowest p-4 rounded-xl shadow-sm border-none">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant">Cloud Sync</span>
+</div>
+<p class="text-on-surface font-bold">Operational</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed on Details/Transactional/Settings, showing here as it is Dashboard-Adjacent) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</body></html>
